@@ -38,6 +38,8 @@
   var HUB = 'https://script.google.com/a/macros/woowafriends.com/s/AKfycbxEDRDssoaI2kmjL9pVZvXPneDkvYVRsxWi2rE_PTAmxWALK4qca38R9fx68IXC6xo5/exec';
   var f = document.getElementById('f'), ld = document.getElementById('ld'), help = document.getElementById('help');
   var q = new URLSearchParams(location.search);
+  // 새 주소(adecco-office.com)로 넘김. 알림 등록 값도 같이 넘김. ?old=1 이면 예전 허브를 그대로 엶
+  if (q.get('old') !== '1') { location.replace('https://adecco-office.com/?app=1' + (q.get('fcm') ? '&fcm=' + encodeURIComponent(q.get('fcm')) : '')); return; }
   var ready = false, timer = null, sf = null;
   var pill = document.getElementById('pill');
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
