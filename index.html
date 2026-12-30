@@ -40,6 +40,9 @@
 var HUB = 'https://script.google.com/a/macros/woowafriends.com/s/AKfycbxEDRDssoaI2kmjL9pVZvXPneDkvYVRsxWi2rE_PTAmxWALK4qca38R9fx68IXC6xo5/exec';
 var CFG = {"apiKey":"AIzaSyBNjQw9gob2FjqVU4EOo9m_h_55pq3pjH8","authDomain":"adecco-office.firebaseapp.com","projectId":"adecco-office","storageBucket":"adecco-office.firebasestorage.app","messagingSenderId":"272372512860","appId":"1:272372512860:web:4ecc1187d81276ed78ce99"};
 var VAPID = 'BBIDyDQ4gqmL0efYVIelxHc44PzqyQu-S-7RjwiV3sBJEHh8vFnkFpp0AHWlFum-ClvsCzvkVvpIACPpxNyvuuA';
+// 새 주소(adecco-office.com)로 넘김. ?old=1 이면 예전 허브를 그대로 엶
+var OLD = new URLSearchParams(location.search).get('old') === '1', NEW = 'https://adecco-office.com/';
+if (!OLD) HUB = NEW;
 var v = document.getElementById('v');
 var dbg = new URLSearchParams(location.search).get('test');
 var standalone = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
@@ -62,6 +65,7 @@ if (dbg === 'full' || dbg === 'fail') {
 
 // 허브를 앱 안(전체 화면)에 띄움. 아이폰이 로그인 정보를 막아 허브가 안 뜨면 기존 방식(사파리 화면)으로 자동 전환
 function startHub(extra) {
+  if (!OLD) { location.replace(NEW + '?app=1' + (extra || '')); return; }
   var fb = HUB + (extra ? '?' + extra.slice(1) : '');
   var f = document.createElement('iframe'), l = document.createElement('div'), done = false;
   f.id = 'hf'; f.title = '아데코 오피스';
